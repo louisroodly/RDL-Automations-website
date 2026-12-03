@@ -1,0 +1,12 @@
+{
+  "name": "rdl-automations-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node serve.mjs",
+    "shot": "node screenshot.mjs http://localhost:3000"
+  },
+  "devDependencies": {
+    "puppeteer": "^26.0.0"
+  }
+}
