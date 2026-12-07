@@ -699,14 +699,13 @@
         </div>
       </div>
 
-      <!-- PROOF: 3D testimonial wall. SAMPLE quotes (see TESTIMONIALS in the script below):
-           replace with real reviews and remove the "Sample reviews" chip before launch. -->
-      <div class="tw-stage" id="twStage" style="margin-top:var(--s-6)" data-reveal>
-        <span class="sample-chip">Sample reviews</span>
-        <div class="tw-scene"><div class="tw-plane" id="twPlane"></div></div>
-        <div class="tw-fade t" aria-hidden="true"></div><div class="tw-fade b" aria-hidden="true"></div>
-        <div class="tw-fade l" aria-hidden="true"></div><div class="tw-fade r" aria-hidden="true"></div>
-      </div>
+      <!-- PROOF: 3D testimonial wall removed 2026-12-06 (sample quotes only). To bring it back with REAL reviews:
+           fill TESTIMONIALS in the script below and restore this block:
+           <div class="tw-stage" id="twStage" style="margin-top:var(--s-6)" data-reveal>
+             <div class="tw-scene"><div class="tw-plane" id="twPlane"></div></div>
+             <div class="tw-fade t" aria-hidden="true"></div><div class="tw-fade b" aria-hidden="true"></div>
+             <div class="tw-fade l" aria-hidden="true"></div><div class="tw-fade r" aria-hidden="true"></div>
+           </div> -->
     </div>
   </section>
 
@@ -822,18 +821,9 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 
   // ---------- 3D testimonial wall ----------
-  // SAMPLE quotes only. Replace with real reviews (name/role, crew, trade, quote) before launch.
-  const TESTIMONIALS = [
-    { trade: 'hvac',     name: 'Owner, HVAC',     sub: 'HVAC, 3 trucks',           quote: 'Weekend calls get a text back before they hang up.' },
-    { trade: 'plumbing', name: 'Owner-operator',  sub: 'Plumbing, 1 helper',       quote: "Booked a water heater on a Saturday I'd have missed." },
-    { trade: 'hvac',     name: 'Owner, HVAC',     sub: 'HVAC, 5 techs',            quote: 'My guys stay on the job. The phone is covered.' },
-    { trade: 'plumbing', name: 'Owner, plumbing', sub: 'Plumbing, 2 vans',         quote: 'I read the conversations at lunch. Every job is in there.' },
-    { trade: 'hvac',     name: 'Owner, HVAC',     sub: 'HVAC, family-run',         quote: 'No more calling back people who already hired someone else.' },
-    { trade: 'plumbing', name: 'Owner, plumbing', sub: 'Plumbing, 4 trucks',       quote: 'After-hours calls finally go somewhere.' },
-    { trade: 'hvac',     name: 'Owner-operator',  sub: 'HVAC, solo',               quote: 'I can jump into any text when I want to.' },
-    { trade: 'plumbing', name: 'Owner, plumbing', sub: 'Plumbing, 3 techs',        quote: 'Customers think we have a front desk.' },
-    { trade: 'plumbing', name: 'Owner-operator',  sub: 'Plumbing, solo',           quote: "It answers while I'm under a house." },
-  ];
+  // REAL reviews only (name/role, crew, trade, quote). Empty until RDL has clients; the wall is hidden until then.
+  // Shape: { trade: 'hvac' | 'plumbing', name: 'Owner, HVAC', sub: 'HVAC, 3 trucks', quote: '...' }
+  const TESTIMONIALS = [];
   (function buildWall() {
     const plane = document.getElementById('twPlane');
     if (!plane) return;
