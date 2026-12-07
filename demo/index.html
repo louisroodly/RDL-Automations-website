@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Demo | RDL Automations</title>
+<meta name="description" content="Call a business, nobody picks up, and watch the missed-call text-back save the job. A live simulation by RDL Automations.">
+<link rel="icon" type="image/png" sizes="64x64" href="/brand_assets/RDL-favicon-64.png">
+<link rel="apple-touch-icon" href="/brand_assets/RDL-favicon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: premium, calm, plain; a business owner watching his own lost call get saved.
+   IDEA: a live sales-floor demo: two real phones on a black counter, the customer's and the owner's.
+   PICTURE: the customer's phone (call -> missed -> text-back -> chat) beside the owner's phone that lights up with the lead.
+   COLOUR and TYPE: RDL black #000 and gold #BA8515, white text; Archivo 800 titles, Hanken Grotesk body.
+   LAYOUT: modest title row, then the two phones as the stage, controls under the customer phone; stacks under 760px. */
+:root{color-scheme:dark;--bg:#000;--ink:#f4f1ea;--mute:#a7a29a;--gold:#BA8515;--gold2:#e0b04a;--line:#2a2620;--glass:#121110;--bub:#24211d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 70% 0%,#1b1408 0%,#000 60%);color:var(--ink);font:16px/1.55 "Hanken Grotesk",Arial,sans-serif;overflow-x:clip;min-height:100vh}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:28px}
+a.brand{text-decoration:none}a.brand:focus-visible,.foot a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+.foot a{color:#fff;text-decoration-color:var(--gold);text-underline-offset:3px}.foot a:hover{color:var(--gold2)}
+.brand{display:flex;align-items:center;gap:10px;font:700 14px Archivo,sans-serif;color:var(--gold2);margin-bottom:10px}
+.brand i{width:22px;height:22px;border-radius:6px;background:linear-gradient(145deg,var(--gold2),var(--gold));display:inline-block}
+h1{font:800 clamp(30px,4.4vw,48px)/1.05 Archivo,sans-serif;margin:0;text-wrap:balance;max-width:16ch}
+.lede{color:var(--mute);max-width:46ch;margin:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;background:#0b0a09}
+.seg button{border:0;background:none;color:var(--mute);font:600 15px "Hanken Grotesk",sans-serif;padding:10px 16px;border-radius:999px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:#000}
+.stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,56px);align-items:start}
+.col{display:flex;flex-direction:column;align-items:center;gap:16px}
+.cap{font:600 13px "Hanken Grotesk",sans-serif;color:var(--mute);text-align:center}
+.phone{width:min(100%,360px);aspect-ratio:9/18.5;border-radius:46px;padding:12px;background:linear-gradient(160deg,#3a352c,#0d0c0a 40%,#26221b);box-shadow:0 30px 80px rgba(186,133,21,.18),0 0 0 1px #4a4335 inset}
+.phone.small{width:min(100%,280px)}
+.scr{position:relative;height:100%;border-radius:36px;overflow:hidden;background:#0a0908;display:flex;flex-direction:column}
+.notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:20px;background:#000;z-index:3}
+.bar{display:flex;justify-content:space-between;padding:14px 26px 6px;font:600 13px "Hanken Grotesk",sans-serif;color:#ddd}
+/* call view */
+.call{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;background:linear-gradient(180deg,#1a1712,#0a0908)}
+.avatar{width:88px;height:88px;border-radius:50%;background:linear-gradient(145deg,var(--gold2),var(--gold));display:grid;place-items:center;font:800 30px Archivo,sans-serif;color:#000}
+.ring .avatar{animation:pulse 1.2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,176,74,.55)}100%{box-shadow:0 0 0 28px rgba(224,176,74,0)}}
+.call b{font:700 22px Archivo,sans-serif}
+.call small{color:var(--mute);font-size:15px}
+.hang{margin-top:28px;width:64px;height:64px;border-radius:50%;background:#d23b2f;display:grid;place-items:center}
+/* messages view */
+.head{text-align:center;padding:6px 12px 10px;border-bottom:1px solid #1f1c18}
+.head b{display:block;font:700 15px Archivo,sans-serif}.head span{font-size:12px;color:var(--mute)}
+.thread{flex:1;overflow-y:auto;padding:12px 12px 6px;display:flex;flex-direction:column;gap:6px}
+.sys{align-self:center;font-size:12px;color:var(--mute);background:#17140f;border-radius:10px;padding:4px 10px;margin:4px 0;text-align:center}
+.msg{max-width:80%;padding:8px 12px;border-radius:18px;font-size:14.5px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere;animation:pop .25s ease-out}
+.them{align-self:flex-start;background:var(--bub);border-bottom-left-radius:6px}
+.me{align-self:flex-end;background:var(--gold);color:#000;border-bottom-right-radius:6px}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.typing{align-self:flex-start;background:var(--bub);border-radius:18px;padding:10px 14px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#8b857b;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.25}}
+.compose{display:flex;gap:8px;padding:8px 10px 18px;border-top:1px solid #1f1c18}
+.compose input{flex:1;font:16px "Hanken Grotesk",sans-serif;color:var(--ink);background:#17140f;border:1px solid #2c2720;border-radius:22px;padding:9px 14px;min-height:44px}
+.compose button{width:44px;height:44px;border-radius:50%;border:0;background:var(--gold);color:#000;font:800 18px Archivo;cursor:pointer}
+.compose button:disabled,.compose input:disabled{opacity:.4;cursor:default}
+/* lock screen */
+.lock{flex:1;display:flex;flex-direction:column;align-items:center;padding:34px 12px 12px;background:radial-gradient(400px 300px at 50% 0%,#2a1f0b,#0a0908)}
+.clock{font:700 56px/1 Archivo,sans-serif;letter-spacing:-1px}
+.date{color:var(--mute);font-size:14px;margin-bottom:18px}
+.note{width:100%;background:rgba(40,36,30,.92);border-radius:18px;padding:10px 12px;font-size:13px;line-height:1.4;animation:pop .35s ease-out;white-space:pre-wrap;overflow-wrap:anywhere}
+.note b{display:flex;justify-content:space-between;font:700 12px "Hanken Grotesk",sans-serif;color:var(--gold2);margin-bottom:4px}
+.idle{color:var(--mute);font-size:13px;text-align:center;margin-top:20px;max-width:22ch}
+/* controls */
+.ctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{font:700 16px Archivo,sans-serif;border-radius:999px;padding:12px 22px;min-height:44px;cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:#000}
+.btn.ghost{background:none;color:var(--gold2)}
+.btn:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:420px}
+.chip{font:500 14px "Hanken Grotesk",sans-serif;border:1px solid var(--line);background:#0e0c0a;color:var(--ink);border-radius:999px;padding:9px 14px;min-height:40px;cursor:pointer}
+.stat{font:800 clamp(28px,4vw,40px)/1 Archivo,sans-serif;color:var(--gold2);text-align:center}
+.foot{margin-top:28px;color:var(--mute);font-size:13px;text-align:center}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}header{align-items:start}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="band">
+  <header>
+    <div>
+      <a class="brand" href="/" aria-label="RDL Automations home"><i></i>RDL Automations</a>
+      <h1>Your customers never reach voicemail again.</h1>
+    </div>
+    <div>
+      <p class="lede" id="lede"></p>
+      <div class="seg" role="group" aria-label="Business" style="margin-top:12px">
+        <button id="p-rdl" aria-pressed="true">RDL Automations</button>
+        <button id="p-plumber" aria-pressed="false">Plumbing shop</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="stage">
+    <div class="col">
+      <div class="cap">Customer's phone</div>
+      <div class="phone"><div class="scr" id="cust"></div></div>
+      <div class="ctl">
+        <button class="btn" id="go">Call the business</button>
+        <button class="btn ghost" id="reset">Start over</button>
+      </div>
+      <div class="chips" id="chips" aria-label="Quick replies"></div>
+    </div>
+    <div class="col">
+      <div class="cap">Owner's phone</div>
+      <div class="phone small"><div class="scr" id="owner"></div></div>
+      <div class="stat" id="stat" aria-live="polite"></div>
+      <div class="cap" id="statcap"></div>
+    </div>
+  </div>
+  <p class="foot" id="foot">Live simulation. No real calls or texts are sent. The real system runs on your business number.<br><br><a href="/#book">Book a call</a> &nbsp;&middot;&nbsp; <a href="tel:+19805986054">(980) 598-6054</a> &nbsp;&middot;&nbsp; <a href="/">Back to the site</a></p>
+</div>
+
+<script>
+{
+const P = {
+  rdl: {
+    name: "RDL Automations", short: "RDL", owner: "Roodly",
+    lede: "Call, nobody picks up, and watch what happens next. Reply on the customer's phone like a real caller would.",
+    first: "Hi, this is RDL Automations. Sorry we missed your call! I'm the assistant here. What can we help you with? Reply STOP to opt out.",
+    job: "You text for RDL Automations, a Charlotte company that sets up missed-call text-back and AI receptionists for local service businesses (plumbers, HVAC, electricians, roofers). The person just called RDL and the call was missed. Collect, one question at a time: 1) first name, 2) business name and trade, 3) what they called about, 4) best day and time for Roodly to call back (15-minute call). When you have all four, confirm the callback and say Roodly will call then; you may add one short sentence that the texts they just got are the exact system RDL sets up. Never quote prices (pricing depends on the setup, Roodly covers it on the call). Never promise results or numbers. No tech jargon.",
+    steps: ["Happy to help with that. What's your first name?", "Nice to meet you, {1}. What's the name of your business, and what trade are you in?", "Got it. What day and time works best for Roodly to call you back? It's a quick 15-minute call."],
+    done: "Perfect, {1}. Roodly will call you {3}. By the way, these texts you just got are the exact system we set up for businesses like yours.",
+    sum: [["Name", 1], ["Business", 2], ["Called about", 0], ["Call back", 3]],
+    chips: ["Hey, I run a plumbing company", "Is this a real person?", "How much does it cost?", "Mike", "Mike's Plumbing, plumbing", "I miss a lot of calls on jobs", "Tomorrow at 10 AM"]
+  },
+  plumber: {
+    name: "Demo Plumbing & HVAC", short: "DP", owner: "the office",
+    lede: "This is what your customers would get. Call your shop, nobody picks up, and the job doesn't go to the next plumber on Google.",
+    first: "Hi, this is Demo Plumbing & HVAC. Sorry we missed your call! What's going on, and how can we help? Reply STOP to opt out.",
+    job: "You text for Demo Plumbing & HVAC in Charlotte. The person just called and the call was missed; they likely have a plumbing or heating/cooling problem. Collect, one question at a time: 1) the problem, 2) how urgent (active leak or no heat/AC in extreme weather = emergency), 3) their name, 4) service address, 5) best time for a tech to come or call. For active flooding, tell them to shut the main water valve if they can; for a gas smell, leave the house and call 911 or the gas company first. When you have everything, confirm and say the office will call shortly to lock in the time. Never quote prices or arrival times. Never diagnose for certain.",
+    steps: ["Sorry to hear that. Is it an emergency, like water leaking right now?", "Understood. What's your name?", "Thanks, {2}. What's the service address?", "Got it. When's the best time for a tech to come out or call you?"],
+    done: "You're all set, {2}. The office will call you shortly to lock in {4} at {3}.",
+    sum: [["Problem", 0], ["Urgent", 1], ["Name", 2], ["Address", 3], ["Best time", 4]],
+    chips: ["My water heater is leaking", "Yes, there's water on the floor", "How much will it cost?", "Sarah", "4410 Park Rd, Charlotte", "As soon as possible"]
+  }
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const now = () => new Date().toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
+const today = () => new Date().toLocaleDateString([], {weekday: "long", month: "long", day: "numeric"});
+
+let key = "rdl", run = 0, convo = [], answers = [], busy = false, finished = false, sample = null;
+window.claude?.use?.("sample").then(s => { sample = s; }).catch(() => {});
+
+function bar() { return `<div class="notch"></div><div class="bar"><span>${now()}</span><span>5G ▮▮▮</span></div>`; }
+
+function ownerIdle() {
+  $("owner").innerHTML = bar() + `<div class="lock"><div class="clock">${now()}</div><div class="date">${today()}</div><div class="idle" id="oidle">You're on a job. Your phone is in your pocket.</div><div id="notes" style="width:100%;display:grid;gap:8px"></div></div>`;
+}
+function ownerNote(title, text) {
+  $("oidle")?.remove();
+  const n = document.createElement("div");
+  n.className = "note";
+  n.innerHTML = `<b><span>${esc(title)}</span><span>now</span></b>`;
+  n.append(document.createTextNode(text));
+  $("notes").prepend(n);
+}
+
+function custIdle() {
+  $("cust").innerHTML = bar() + `<div class="call"><div class="avatar">${P[key].short}</div><b>${esc(P[key].name)}</b><small>Press "Call the business" to start</small></div>`;
+}
+function custCall(text, ringing) {
+  $("cust").innerHTML = bar() + `<div class="call ${ringing ? "ring" : ""}"><div class="avatar">${P[key].short}</div><b>${esc(P[key].name)}</b><small id="cstat">${esc(text)}</small><div class="hang" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="#fff" d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08a.996.996 0 0 1 0-1.41C3.34 8.78 7.46 7 12 7s8.66 1.78 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28a11.27 11.27 0 0 0-2.67-1.85.996.996 0 0 1-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z"/></svg></div></div>`;
+}
+function custThread() {
+  $("cust").innerHTML = bar() + `<div class="head"><b>${esc(P[key].name)}</b><span>Text message</span></div><div class="thread" id="thread" aria-live="polite"></div><form class="compose" id="form"><input id="inp" autocomplete="off" placeholder="Text message" aria-label="Your reply"><button id="send" aria-label="Send">↑</button></form>`;
+  $("form").addEventListener("submit", e => { e.preventDefault(); send($("inp").value); });
+}
+function add(cls, text) {
+  const t = $("thread"); if (!t) return;
+  const d = document.createElement("div");
+  d.className = cls === "sys" ? "sys" : "msg " + cls;
+  d.textContent = text;
+  t.append(d); t.scrollTop = t.scrollHeight;
+}
+function typing(on) {
+  const t = $("thread"); if (!t) return;
+  $("typ")?.remove();
+  if (on) { t.insertAdjacentHTML("beforeend", `<div class="typing" id="typ"><i></i><i></i><i></i></div>`); t.scrollTop = t.scrollHeight; }
+}
+function lock(on) { busy = on; if ($("inp")) { $("inp").disabled = on; $("send").disabled = on; } }
+
+function renderChips() {
+  $("chips").innerHTML = convo.length ? P[key].chips.map((c, i) => `<button class="chip" data-i="${i}">${esc(c)}</button>`).join("") : "";
+}
+$("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) send(P[key].chips[+b.dataset.i]); });
+
+async function start() {
+  const me = ++run;
+  convo = []; answers = []; finished = false;
+  $("go").disabled = true; $("stat").textContent = ""; $("statcap").textContent = "";
+  ownerIdle(); renderChips();
+  custCall("Calling…", true);
+  for (let i = 0; i < 4; i++) { await wait(1100); if (me !== run) return; $("cstat").textContent = `Ringing… ${i + 1}`; }
+  await wait(900); if (me !== run) return;
+  custCall("No answer", false);
+  ownerNote("Phone", `Missed call from (704) 555-0182`);
+  const t0 = performance.now();
+  await wait(1200); if (me !== run) return;
+  custThread();
+  add("sys", `Missed call · ${now()}`);
+  typing(true); await wait(1500); if (me !== run) return; typing(false);
+  add("them", P[key].first);
+  convo.push({role: "assistant", content: P[key].first});
+  const secs = Math.max(1, Math.round((performance.now() - t0) / 1000));
+  $("stat").textContent = `Texted back in ${secs} seconds`;
+  $("statcap").textContent = "Without it, that caller hears voicemail and dials the next business.";
+  renderChips(); $("go").disabled = false; $("go").textContent = "Call again"; lock(false); $("inp").focus();
+}
+
+function scripted() {
+  const pr = P[key], n = answers.length;
+  if (n <= pr.steps.length) return {reply: fill(pr.steps[n - 1]), done: false};
+  if (finished) return {reply: `Thanks! ${pr.owner === "the office" ? "The office" : pr.owner} will reach out soon.`, done: false};
+  return {reply: fill(pr.done), done: true, summary: pr.sum.map(([l, i]) => `${l}: ${answers[i] ?? "-"}`).join("\n")};
+}
+function fill(s) { return s.replace(/\{(\d)\}/g, (_, i) => answers[+i] ?? ""); }
+
+async function ask() {
+  const pr = P[key];
+  const transcript = convo.map(m => `${m.role === "user" ? "Customer" : pr.name}: ${m.content}`).join("\n");
+  const prompt = `${pr.job}\n\nText style: short and friendly, 1-2 sentences, under 300 characters, one question at a time, never repeat a question already answered, no emojis or links. If asked whether you're a real person, say honestly you're ${pr.name}'s automated assistant and ${pr.owner} will follow up personally. After the intake is done, answer briefly and remind them of the callback.\n\nConversation so far (a missed call triggered the first text):\n${transcript}\n\nReturn only JSON: {"reply": "next text to send", "done": true only when every intake item is collected, "summary": "when done, a short lead summary for the owner with each item on its own line, else empty"}`;
+  const out = await sample.json(prompt, {modelTier: "quick", cache: false});
+  if (!out || typeof out.reply !== "string") throw new Error("bad");
+  return out;
+}
+
+async function send(text) {
+  text = (text || "").trim();
+  if (!text || busy || !$("thread")) return;
+  const me = run;
+  $("inp").value = ""; add("me", text);
+  convo.push({role: "user", content: text}); answers.push(text);
+  lock(true); await wait(500); typing(true);
+  let turn;
+  try { turn = sample ? await ask() : null; } catch (e) { turn = null; }
+  if (!turn) { await wait(1200); turn = scripted(); }
+  if (me !== run) return;
+  typing(false); add("them", turn.reply);
+  convo.push({role: "assistant", content: turn.reply});
+  if (turn.done && !finished && turn.summary) {
+    finished = true;
+    ownerNote("New lead from a missed call", `${P[key].name}\nPhone: (704) 555-0182\n${turn.summary}`);
+    $("stat").textContent = "Lead captured";
+    $("statcap").textContent = `${P[key].owner === "the office" ? "The owner" : "Roodly"} gets the details without picking up the phone.`;
+  }
+  lock(false); $("inp")?.focus();
+}
+
+function setProfile(k) {
+  key = k; run++;
+  $("p-rdl").setAttribute("aria-pressed", k === "rdl"); $("p-plumber").setAttribute("aria-pressed", k === "plumber");
+  $("lede").textContent = P[k].lede;
+  $("go").disabled = false; $("go").textContent = "Call the business";
+  $("stat").textContent = ""; $("statcap").textContent = "";
+  convo = []; answers = []; renderChips(); custIdle(); ownerIdle();
+}
+$("p-rdl").addEventListener("click", () => setProfile("rdl"));
+$("p-plumber").addEventListener("click", () => setProfile("plumber"));
+$("go").addEventListener("click", start);
+$("reset").addEventListener("click", () => setProfile(key));
+setProfile("rdl");
+}
+</script>
+</body>
+</html>
