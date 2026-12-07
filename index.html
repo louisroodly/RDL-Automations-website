@@ -383,6 +383,11 @@
 
   /* ---------- pricing + dashboard ---------- */
   .price-card { padding: var(--s-4); display: flex; flex-direction: column; }
+  .setup-note { margin-top: 10px; font-size: 15px; color: var(--text-2); }
+  .setup-note b { color: #fff; font-weight: 600; }
+  .guarantee { margin-top: var(--s-3); padding: 16px 18px; border: 1px solid var(--line); border-left: 2px solid var(--gold); background: rgba(255,255,255,0.03); }
+  .guarantee p { margin: 0; font-size: 15px; line-height: 1.6; color: rgba(255,255,255,0.86); }
+  .guarantee b { display: block; margin-bottom: 4px; color: #fff; font-weight: 600; font-size: 16px; }
   .price { font-family: Archivo, Arial, sans-serif; font-weight: 800; font-stretch: 115%; letter-spacing: -0.035em; font-size: clamp(56px, 6vw, 76px); line-height: 0.95; }
   .checks li { display: flex; gap: 12px; padding: 9px 0; font-size: 15.5px; color: var(--text-2); line-height: 1.45; }
   .checks svg { width: 16px; height: 16px; color: var(--gold); flex: none; margin-top: 3px; }
@@ -716,7 +721,7 @@
     <div class="inner">
       <div class="sec-head">
         <h2 id="get-title" class="h2" data-reveal><span>What you get.</span><span class="dim">One plan. Everything included.</span></h2>
-        <p class="copy" style="--d:0.1s" data-reveal>No tiers to compare. Every missed call is covered, and you see every one of them.</p>
+        <p class="copy" style="--d:0.1s" data-reveal>No tiers to compare. Every missed call is covered, and you see every one of them. If it doesn't catch you a lead in 30 days, the first month is on us.</p>
       </div>
 
       <div class="grid lg:grid-cols-12" style="gap:var(--s-4); margin-top:var(--s-5); align-items:stretch">
@@ -727,6 +732,10 @@
           </div>
           <p class="price" style="margin-top:var(--s-3)"><span data-count="497" data-prefix="$">$497</span><span style="font-size:0.28em; font-weight:600; letter-spacing:0; color:var(--text-2); margin-left:8px">/ month</span></p>
           <p class="small" style="margin-top:10px; font-size:16px">For HVAC and plumbing businesses that want every call answered.</p>
+          <p class="setup-note">$497 one-time setup. <b>Waived for our first 3 Charlotte clients.</b></p>
+          <div class="guarantee">
+            <p><b>First-job guarantee</b>If it doesn't catch at least one lead in your first 30 days that would have gone to voicemail, your first month is refunded. <a class="link" href="/terms#guarantee" style="color:var(--text-2)">Terms</a></p>
+          </div>
           <a href="#book" class="btn btn--metal" style="margin-top:var(--s-3); width:100%">Book a call <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 4l4 4-4 4M8.5 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <ul class="checks" style="margin-top:var(--s-3); border-top:1px solid var(--line); padding-top:var(--s-2)">
             <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 8.5l3 3 6.5-7M6.5 11.5l.5.1 7-7.1"/></svg><span><b>Instant text back.</b> Every missed call, day or night.</span></li>
